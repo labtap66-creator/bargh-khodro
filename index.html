@@ -20,7 +20,6 @@
 }
 
 * { box-sizing:border-box; }
-
 html { scroll-behavior:smooth; }
 
 body {
@@ -205,6 +204,57 @@ button:focus-visible {
   .viewer { height:340px; }
   .car-view { height:400px; }
 }
+
+/* پخش‌کننده موسیقی */
+#musicPlayer {
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  direction:rtl;
+  color:white;
+  background:#151a23;
+  border:2px solid var(--red);
+  border-radius:15px;
+  box-shadow:0 5px 20px #0009;
+  font-family:Tahoma,Arial,sans-serif;
+}
+
+#musicPlayer button {
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:10px 15px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+#musicPlayer button:hover {
+  background:#b91d2b;
+}
+
+#musicPlayer input {
+  width:65px;
+  accent-color:var(--red);
+}
+
+#musicPlayer span {
+  color:var(--gold);
+  font-size:12px;
+}
+
+@media(max-width:500px) {
+  #musicPlayer {
+    left:8px;
+    bottom:8px;
+    padding:8px;
+  }
+}
 </style>
 </head>
 
@@ -212,9 +262,7 @@ button:focus-visible {
 
 <header>
   <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-
   <h1>سامانه هوشمند عیب‌یابی سیستم برق خودرو</h1>
-
   <p class="subtitle">پروژه آموزشی کار و فناوری</p>
 
   <div class="credits">
@@ -279,7 +327,7 @@ button:focus-visible {
 
   <p class="note">
     مدل خودرو از Sketchfab دریافت شده است.
-    <a class="credit" style="color:#e4bd65"
+    <a class="credit"
        href="https://sketchfab.com/3d-models/peugeot-206-wrc-wwwvecarzcom-bee2f4e7aecc4e5ea24769af9c20f3e2"
        target="_blank" rel="noopener">
        مشاهده صفحه مدل
@@ -332,6 +380,19 @@ button:focus-visible {
   <br>
   دبیر راهنما: محمد امین بهاری
 </footer>
+
+<!-- پخش‌کننده موسیقی -->
+<div id="musicPlayer">
+  <button id="musicBtn" type="button">▶ پخش موسیقی</button>
+  <span>صدا</span>
+  <input id="musicVolume" type="range"
+         min="0" max="20" value="5"
+         aria-label="تنظیم صدای موسیقی">
+</div>
+
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="piano.mp3" type="audio/mpeg">
+</audio>
 
 <script>
 "use strict";
@@ -572,15 +633,12 @@ parts.forEach((part,index) => {
 });
 
 function showPart(part,button) {
-
   document.querySelectorAll(".part").forEach(item => {
     item.classList.remove("active");
   });
 
   button.classList.add("active");
-
   title.textContent = part.name;
-
   viewer.innerHTML = "";
 
   const frame = document.createElement("iframe");
@@ -620,105 +678,45 @@ function showPart(part,button) {
     block:"start"
   });
 }
+
+/* کنترل موسیقی */
+const music = document.getElementById("backgroundMusic");
+const musicBtn = document.getElementById("musicBtn");
+const musicVolume = document.getElementById("musicVolume");
+
+music.volume = 0.05;
+
+musicBtn.addEventListener("click", async () => {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicBtn.textContent = "⏸ توقف موسیقی";
+    } catch (error) {
+      musicBtn.textContent = "خطا در پخش آهنگ";
+      console.error("Music playback error:", error);
+    }
+  } else {
+    music.pause();
+    musicBtn.textContent = "▶ پخش موسیقی";
+  }
+});
+
+musicVolume.addEventListener("input", () => {
+  music.volume = Number(musicVolume.value) / 100;
+});
+
+music.addEventListener("ended", () => {
+  musicBtn.textContent = "▶ پخش موسیقی";
+});
+
+music.addEventListener("pause", () => {
+  musicBtn.textContent = "▶ پخش موسیقی";
+});
+
+music.addEventListener("play", () => {
+  musicBtn.textContent = "⏸ توقف موسیقی";
+});
 </script>
 
 </body>
 </html>
-
-<!-- پخش‌کننده موسیقی -->
-<style>
-#musicPlayer {
-  position: fixed;
-  bottom: 20px;
-  left: 20px;
-  z-index: 99999;
-  background: #151a23;
-  border: 2px solid #e32636;
-  border-radius: 15px;
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 5px 20px #0009;
-  direction: rtl;
-  color: white;
-  font-family: Tahoma, Arial, sans-serif;
-}
-
-#musicPlayer button {
-  background: #e32636;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 10px 15px;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-#musicPlayer button:hover {
-  background: #b91d2b;
-}
-
-#musicPlayer input {
-  width: 65px;
-  accent-color: #e32636;
-}
-
-#musicPlayer span {
-  font-size: 12px;
-  color: #e4bd65;
-}
-
-@media(max-width:500px) {
-  #musicPlayer {
-    left: 8px;
-    bottom: 8px;
-    padding: 8px;
-  }
-}
-</style>
-
-<div id="musicPlayer">
-  <button id="musicBtn" type="button">▶ پخش موسیقی</button>
-  <span>صدا</span>
-  <input id="musicVolume"
-         type="range"
-         min="0"
-         max="20"
-         value="5">
-</div>
-
-<audio id="backgroundMusic" loop preload="auto">
-  <source src="piano.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-(function () {
-  const music = document.getElementById("backgroundMusic");
-  const button = document.getElementById("musicBtn");
-  const volume = document.getElementById("musicVolume");
-
-  music.volume = 0.05;
-
-  button.addEventListener("click", function () {
-    if (music.paused) {
-      music.play().then(function () {
-        button.textContent = "⏸ توقف موسیقی";
-      }).catch(function () {
-        button.textContent = "خطا در پخش آهنگ";
-      });
-    } else {
-      music.pause();
-      button.textContent = "▶ پخش موسیقی";
-    }
-  });
-
-  volume.addEventListener("input", function () {
-    music.volume = Number(volume.value) / 100;
-  });
-
-  music.addEventListener("ended", function () {
-    button.textContent = "▶ پخش موسیقی";
-  });
-})();
-</script>
