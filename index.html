@@ -23,20 +23,22 @@ body {
   line-height:2;
 }
 header {
-  text-align:center; padding:35px 15px 25px;
+  text-align:center;
+  padding:35px 15px 25px;
   background:linear-gradient(135deg,#24242b,#090b10);
   border-bottom:3px solid var(--red);
 }
 .bismillah {
-  font-size:clamp(27px,5vw,44px); color:var(--gold);
-  font-weight:bold; margin:0 0 15px;
+  font-size:clamp(27px,5vw,44px);
+  color:var(--gold); font-weight:bold;
+  margin:0 0 15px;
   text-shadow:0 0 18px #e4bd6540;
 }
 h1 { font-size:clamp(22px,4vw,36px); margin:5px 0; }
 .subtitle { color:var(--gold); }
 .credits {
-  display:flex; justify-content:center; flex-wrap:wrap;
-  gap:10px; margin-top:15px;
+  display:flex; justify-content:center;
+  flex-wrap:wrap; gap:10px; margin-top:15px;
 }
 .credits span {
   padding:5px 15px; border:1px solid var(--border);
@@ -46,7 +48,8 @@ main { max-width:1250px; margin:auto; padding:22px 16px 45px; }
 .panel {
   background:linear-gradient(145deg,#191f2a,#11161e);
   border:1px solid var(--border); border-radius:18px;
-  padding:20px; margin-bottom:22px; box-shadow:0 12px 35px #0005;
+  padding:20px; margin-bottom:22px;
+  box-shadow:0 12px 35px #0005;
 }
 h2 {
   color:var(--gold); margin-top:0;
@@ -61,14 +64,16 @@ h3 { color:var(--gold); }
 .viewer iframe { width:100%; height:100%; border:0; }
 .car-view { height:620px; }
 .parts {
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
   gap:13px;
 }
 .part {
   background:linear-gradient(145deg,#252e3c,#151a23);
-  color:white; border:1px solid #465061; padding:14px;
-  border-radius:13px; font:inherit; cursor:pointer;
-  text-align:right; transition:.2s;
+  color:white; border:1px solid #465061;
+  padding:14px; border-radius:13px;
+  font:inherit; cursor:pointer; text-align:right;
+  transition:.2s;
 }
 .part:hover,.part.active {
   background:linear-gradient(145deg,#571c28,#24151b);
@@ -76,10 +81,12 @@ h3 { color:var(--gold); }
 }
 .part strong { display:block; font-size:16px; }
 .part small {
-  color:var(--muted); direction:ltr; display:block; text-align:right;
+  color:var(--muted); direction:ltr;
+  display:block; text-align:right;
 }
 .layout {
-  display:grid; grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);
   gap:18px;
 }
 .details h3 {
@@ -104,28 +111,39 @@ button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
 
 /* پخش‌کننده موسیقی */
 #musicPlayer {
-  position:fixed; bottom:20px; left:20px; z-index:99999;
-  display:flex; align-items:center; gap:10px; padding:12px;
-  direction:rtl; color:white; background:#151a23;
-  border:2px solid var(--red); border-radius:15px;
-  box-shadow:0 5px 20px #0009; font-family:Tahoma,Arial,sans-serif;
+  position:fixed;
+  bottom:18px;
+  left:18px;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 13px;
+  background:#151a23ed;
+  border:1px solid #e4bd6580;
+  border-radius:15px;
+  box-shadow:0 5px 25px #0009;
+  direction:rtl;
 }
-#musicPlayer button {
-  background:var(--red); color:white; border:0;
-  border-radius:10px; padding:10px 15px;
-  cursor:pointer; font-size:14px;
+#musicBtn {
+  background:linear-gradient(135deg,#a7192b,#e32636);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:8px 14px;
+  font:inherit;
+  cursor:pointer;
 }
-#musicPlayer button:hover { background:#b91d2b; }
-#musicPlayer input { width:65px; accent-color:var(--red); }
-#musicPlayer span { color:var(--gold); font-size:12px; }
+#musicBtn:disabled { opacity:.6; cursor:wait; }
+#musicVolume { width:75px; accent-color:#e4bd65; }
+#musicPlayer span { color:var(--muted); font-size:12px; }
 
 @media(max-width:750px) {
   .layout { grid-template-columns:1fr; }
   .viewer { height:340px; }
   .car-view { height:400px; }
-}
-@media(max-width:500px) {
-  #musicPlayer { left:8px; bottom:8px; padding:8px; }
+  #musicPlayer { bottom:10px; left:10px; gap:6px; padding:7px; }
+  #musicVolume { width:55px; }
 }
 </style>
 </head>
@@ -143,14 +161,30 @@ button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
 </header>
 
 <main>
-
 <section class="panel">
   <h2>معرفی پروژه</h2>
   <p>این سامانه با هدف آموزش سیستم برق خودرو و آشنایی با اجزای الکتریکی آن طراحی شده است.</p>
-  <p>برای آموزش و نمایش نمونه‌های عملی، از خودروی پژو ۲۰۶ به‌عنوان خودروی نمونه استفاده کرده‌ایم؛ اما هدف اصلی، آشنایی با اصول عمومی سیستم برق خودرو و شناخت قطعات مهم آن است.</p>
-  <p>در این سامانه کاربران می‌توانند قطعات مختلف خودرو را به‌صورت سه‌بعدی مشاهده کنند، آن‌ها را در زاویه‌های مختلف بچرخانند و بزرگ‌نمایی کنند و با وظایف، علائم خرابی، ابزارهای موردنیاز و روش‌های مقدماتی عیب‌یابی آشنا شوند.</p>
-  <p>هدف این پروژه افزایش مهارت‌های فنی، تقویت یادگیری تصویری، آشنایی با فناوری سه‌بعدی و کمک به تشخیص اولیه مشکلات سیستم برق خودرو است.</p>
-  <p class="note">نکته ایمنی: این سامانه آموزشی است. پیش از بررسی اتصالات، خودرو را خاموش کنید. برای تعمیرات تخصصی و آزمایش مدارهای حساس از تعمیرکار واجد شرایط کمک بگیرید.</p>
+  <p>
+    برای آموزش و نمایش نمونه‌های عملی، از خودروی پژو ۲۰۶
+    به‌عنوان خودروی نمونه استفاده کرده‌ایم؛ اما هدف اصلی،
+    آشنایی با اصول عمومی سیستم برق خودرو و شناخت قطعات مهم آن است.
+  </p>
+  <p>
+    در این سامانه کاربران می‌توانند قطعات مختلف خودرو را
+    به‌صورت سه‌بعدی مشاهده کنند، آن‌ها را در زاویه‌های مختلف
+    بچرخانند و بزرگ‌نمایی کنند و با وظایف، علائم خرابی،
+    ابزارهای موردنیاز و روش‌های مقدماتی عیب‌یابی آشنا شوند.
+  </p>
+  <p>
+    هدف این پروژه افزایش مهارت‌های فنی، تقویت یادگیری تصویری،
+    آشنایی با فناوری سه‌بعدی و کمک به تشخیص اولیه مشکلات
+    سیستم برق خودرو است.
+  </p>
+  <p class="note">
+    نکته ایمنی: این سامانه آموزشی است. پیش از بررسی اتصالات،
+    خودرو را خاموش کنید. برای تعمیرات تخصصی و آزمایش مدارهای
+    حساس از تعمیرکار واجد شرایط کمک بگیرید.
+  </p>
 </section>
 
 <section class="panel">
@@ -158,13 +192,18 @@ button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
   <div class="viewer car-view">
     <iframe title="Peugeot 206 WRC"
       src="https://sketchfab.com/models/bee2f4e7aecc4e5ea24769af9c20f3e2/embed"
-      allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen>
-    </iframe>
+      allow="autoplay; fullscreen; xr-spatial-tracking"
+      allowfullscreen></iframe>
   </div>
-  <p class="note">برای چرخاندن خودرو، روی مدل کلیک کنید و ماوس را حرکت دهید. برای بزرگ‌نمایی از چرخ ماوس استفاده کنید.</p>
-  <p class="note credit">
+  <p class="note">
+    برای چرخاندن خودرو، روی مدل کلیک کنید و ماوس را حرکت دهید.
+    برای بزرگ‌نمایی از چرخ ماوس استفاده کنید.
+  </p>
+  <p class="note">
     مدل خودرو از Sketchfab دریافت شده است.
-    <a href="https://sketchfab.com/3d-models/peugeot-206-wrc-wwwvecarzcom-bee2f4e7aecc4e5ea24769af9c20f3e2" target="_blank" rel="noopener">مشاهده صفحه مدل</a>
+    <a class="credit" style="color:#e4bd65"
+      href="https://sketchfab.com/3d-models/peugeot-206-wrc-wwwvecarzcom-bee2f4e7aecc4e5ea24769af9c20f3e2"
+      target="_blank" rel="noopener">مشاهده صفحه مدل</a>
   </p>
 </section>
 
@@ -191,32 +230,36 @@ button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
     </div>
   </div>
 </section>
-
 </main>
 
-<footer>
-  سامانه هوشمند عیب‌یابی سیستم برق خودرو
-  <br>تهیه‌کننده: محمد طاها ذوالفقاری
-  <br>دبیر راهنما: محمد امین بهاری
-</footer>
-
-<!-- پخش‌کننده پیانو -->
+<!-- پخش‌کننده موسیقی اینترنتی -->
 <div id="musicPlayer">
   <button id="musicBtn" type="button">▶ پخش موسیقی</button>
   <span>صدا</span>
   <input id="musicVolume" type="range" min="0" max="20" value="5" aria-label="تنظیم صدای موسیقی">
 </div>
 
-<audio id="backgroundMusic" loop preload="none">
-  <source src="https://labtap66-creator.github.io/bargh-khodro/piano.mp3" type="audio/mpeg">
+<audio id="backgroundMusic"
+  loop
+  preload="none"
+  src="https://wsos.app/media/music/still-desk.m4a">
 </audio>
+
+<footer>
+  سامانه هوشمند عیب‌یابی سیستم برق خودرو
+  <br>
+  تهیه‌کننده: محمد طاها ذوالفقاری
+  <br>
+  دبیر راهنما: محمد امین بهاری
+</footer>
 
 <script>
 "use strict";
 
 const parts = [
 {
-name:"باتری خودرو", en:"Battery", id:"2f840ce499bb4737a632a5988b0d36b3",
+name:"باتری خودرو", en:"Battery",
+id:"2f840ce499bb4737a632a5988b0d36b3",
 creator:"ChakkitPP", creatorUrl:"https://sketchfab.com/chakkitpp",
 job:"ذخیره انرژی الکتریکی و تأمین برق موردنیاز خودرو، به‌ویژه هنگام استارت‌زدن.",
 signs:["استارت ضعیف یا روشن‌نشدن خودرو","کم‌نور شدن چراغ‌ها","خوابیدن مکرر باتری","شل یا سولفاته بودن اتصالات"],
@@ -225,7 +268,8 @@ steps:["خودرو را خاموش کنید و سوئیچ را خارج کنید
 warning:"قطب مثبت و منفی باتری را با ابزار به هم اتصال ندهید و باتری را باز نکنید."
 },
 {
-name:"دینام", en:"Alternator", id:"ad837b7fbdae422ba51b6e2cc9b9a8ba",
+name:"دینام", en:"Alternator",
+id:"ad837b7fbdae422ba51b6e2cc9b9a8ba",
 creator:"3DHorse", creatorUrl:"https://sketchfab.com/3DHorse",
 job:"تبدیل انرژی مکانیکی موتور به انرژی الکتریکی و شارژ باتری در زمان روشن بودن موتور.",
 signs:["روشن شدن چراغ هشدار باتری","ضعیف شدن یا نوسان نور چراغ‌ها","خالی شدن باتری هنگام رانندگی","صدای غیرعادی از ناحیه تسمه یا دینام"],
@@ -234,7 +278,8 @@ steps:["وضعیت ظاهری تسمه و اتصالات را در حالت خا
 warning:"هنگام روشن بودن موتور، قطب باتری را برای آزمایش جدا نکنید."
 },
 {
-name:"موتور استارت", en:"Starter Motor", id:"7d7e1fecacaf4751945de538b8c1378f",
+name:"موتور استارت", en:"Starter Motor",
+id:"7d7e1fecacaf4751945de538b8c1378f",
 creator:"menarzuw", creatorUrl:"https://sketchfab.com/menarzuw",
 job:"با دریافت جریان از باتری، موتور را می‌چرخاند تا فرایند روشن شدن خودرو آغاز شود.",
 signs:["شنیدن صدای تق‌تق و نچرخیدن موتور","چرخش کند موتور هنگام استارت","عمل نکردن استارت","صدای ساییدگی هنگام استارت"],
@@ -243,7 +288,8 @@ steps:["ابتدا شارژ باتری را بررسی کنید.","اتصالا�
 warning:"مدار استارت جریان بسیار زیادی دارد؛ پایه‌های آن را مستقیم اتصال ندهید."
 },
 {
-name:"جعبه فیوز", en:"Car Fuse Box", id:"a0468e992a1643d7a6cb50a40f4e6ffd",
+name:"جعبه فیوز", en:"Car Fuse Box",
+id:"a0468e992a1643d7a6cb50a40f4e6ffd",
 creator:"Jorge3D", creatorUrl:"https://sketchfab.com/Jorge3D",
 job:"محافظت از مدارهای الکتریکی خودرو در برابر جریان بیش از حد.",
 signs:["از کار افتادن یک وسیله برقی","سوختن دوباره یک فیوز","قطع شدن چراغ یا بوق یا تجهیزات یک مدار"],
@@ -252,7 +298,8 @@ steps:["وسیله برقی ازکارافتاده را مشخص کنید.","ب�
 warning:"هرگز از فیوز با آمپر بالاتر یا سیم به جای فیوز استفاده نکنید."
 },
 {
-name:"شمع موتور", en:"Spark Plug", id:"65e2e01471154ccc9994688c2bb24229",
+name:"شمع موتور", en:"Spark Plug",
+id:"65e2e01471154ccc9994688c2bb24229",
 creator:"artistsikh", creatorUrl:"https://sketchfab.com/artistsikh",
 job:"در موتورهای بنزینی با ایجاد جرقه، مخلوط هوا و سوخت را مشتعل می‌کند.",
 signs:["بد روشن شدن موتور","لرزش یا بدکارکردن موتور","کاهش شتاب","افزایش مصرف سوخت"],
@@ -261,7 +308,8 @@ steps:["موتور را خاموش کنید و اجازه دهید کاملاً 
 warning:"شمع را روی موتور داغ باز نکنید."
 },
 {
-name:"کامپیوتر خودرو (ECU)", en:"Engine Control Unit", id:"6f5171b31435484a82c228b3bd7d21d5",
+name:"کامپیوتر خودرو (ECU)", en:"Engine Control Unit",
+id:"6f5171b31435484a82c228b3bd7d21d5",
 creator:"Ryn.Works", creatorUrl:"https://sketchfab.com/reyn.ad",
 job:"دریافت اطلاعات حسگرها و کنترل بخش‌هایی از عملکرد موتور مانند پاشش سوخت و زمان‌بندی جرقه.",
 signs:["روشن شدن چراغ چک موتور","ثبت کد خطا در دستگاه عیب‌یاب","اختلال در عملکرد موتور"],
@@ -270,7 +318,8 @@ steps:["شرایط بروز مشکل را ثبت کنید.","با دستگاه �
 warning:"ECU قطعه‌ای حساس است؛ پیش از جداکردن سوکت‌ها دستورالعمل ایمن سازنده را رعایت کنید."
 },
 {
-name:"سنسور دور موتور", en:"Crankshaft Position Sensor", id:"ead3f1e22e054f0c8b5c41f1fc013408",
+name:"سنسور دور موتور", en:"Crankshaft Position Sensor",
+id:"ead3f1e22e054f0c8b5c41f1fc013408",
 creator:"Lagon3d", creatorUrl:"https://sketchfab.com/Lagon3d",
 job:"گزارش موقعیت و سرعت چرخش میل‌لنگ به ECU برای تنظیم زمان‌بندی موتور.",
 signs:["روشن نشدن موتور","خاموش شدن ناگهانی موتور","بد روشن شدن خودرو","ثبت خطای مرتبط با سنسور"],
@@ -279,7 +328,8 @@ steps:["سوکت و سیم‌کشی سنسور را بررسی کنید.","کد�
 warning:"مقدار مقاومت و روش آزمایش در همه سنسورها یکسان نیست."
 },
 {
-name:"سنسور اکسیژن", en:"Heated Oxygen Sensor", id:"ef26e6a2124549188d7dac7ef64ae17b",
+name:"سنسور اکسیژن", en:"Heated Oxygen Sensor",
+id:"ef26e6a2124549188d7dac7ef64ae17b",
 creator:"Ryn.Works", creatorUrl:"https://sketchfab.com/reyn.ad",
 job:"اندازه‌گیری اکسیژن گازهای خروجی اگزوز برای کمک به تنظیم مخلوط سوخت و هوا.",
 signs:["روشن شدن چراغ چک","افزایش مصرف سوخت","بدکارکردن موتور","ثبت کد خطای مرتبط"],
@@ -288,7 +338,8 @@ steps:["کدهای خطا و داده‌های زنده سنسور را بررس
 warning:"سنسور و اگزوز هنگام کار موتور بسیار داغ می‌شوند."
 },
 {
-name:"دسته‌سیم برق خودرو", en:"Automotive Wiring Harness", id:"13d2483e24c04d7585517f7845814a49",
+name:"دسته‌سیم برق خودرو", en:"Automotive Wiring Harness",
+id:"13d2483e24c04d7585517f7845814a49",
 creator:"eduardo.ferreira13", creatorUrl:"https://sketchfab.com/eduardo.ferreira13",
 job:"انتقال برق و پیام‌های الکتریکی میان باتری، فیوزها، حسگرها، ECU و مصرف‌کننده‌ها.",
 signs:["قطع و وصل شدن وسایل برقی","عملکرد نامنظم چراغ‌ها","آثار سوختگی یا پارگی سیم","خوردگی سوکت‌ها"],
@@ -308,13 +359,17 @@ parts.forEach((part,index) => {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "part";
-  button.innerHTML = `<strong>${index+1}. ${part.name}</strong><small>${part.en}</small>`;
+  button.innerHTML =
+    `<strong>${index+1}. ${part.name}</strong>
+     <small>${part.en}</small>`;
   button.addEventListener("click", () => showPart(part,button));
   grid.appendChild(button);
 });
 
 function showPart(part,button) {
-  document.querySelectorAll(".part").forEach(item => item.classList.remove("active"));
+  document.querySelectorAll(".part").forEach(item => {
+    item.classList.remove("active");
+  });
   button.classList.add("active");
   title.textContent = part.name;
   viewer.innerHTML = "";
@@ -326,19 +381,23 @@ function showPart(part,button) {
   frame.allowFullscreen = true;
   viewer.appendChild(frame);
 
-  credit.innerHTML = `مدل سه‌بعدی: ${part.en} | سازنده:
-    <a href="${part.creatorUrl}" target="_blank" rel="noopener">${part.creator}</a>`;
+  credit.innerHTML =
+    `مدل سه‌بعدی: ${part.en} | سازنده:
+    <a href="${part.creatorUrl}" target="_blank" rel="noopener">
+    ${part.creator}</a>`;
 
   info.innerHTML = `
     <span class="tag">آموزش قطعه</span>
-    <h3>وظیفه قطعه</h3><p>${part.job}</p>
+    <h3>وظیفه قطعه</h3>
+    <p>${part.job}</p>
     <h3>علائم احتمالی خرابی</h3>
     <ul>${part.signs.map(x => `<li>${x}</li>`).join("")}</ul>
     <h3>ابزارهای موردنیاز</h3>
     <ul>${part.tools.map(x => `<li>${x}</li>`).join("")}</ul>
     <h3>مراحل اولیه عیب‌یابی</h3>
     <ol>${part.steps.map(x => `<li>${x}</li>`).join("")}</ol>
-    <h3>نکته ایمنی</h3><p>${part.warning}</p>
+    <h3>نکته ایمنی</h3>
+    <p>${part.warning}</p>
   `;
 
   document.getElementById("detailsSection").scrollIntoView({
@@ -346,7 +405,7 @@ function showPart(part,button) {
   });
 }
 
-/* کنترل اصلاح‌شده موسیقی پیانو */
+/* کنترل موسیقی */
 const music = document.getElementById("backgroundMusic");
 const musicBtn = document.getElementById("musicBtn");
 const musicVolume = document.getElementById("musicVolume");
@@ -364,20 +423,12 @@ musicBtn.addEventListener("click", async () => {
   musicBtn.textContent = "در حال بارگذاری...";
 
   try {
-    music.load();
     await music.play();
     musicBtn.textContent = "⏸ توقف موسیقی";
   } catch (error) {
     console.error("Music error:", error);
-    musicBtn.textContent = "خطا در پخش آهنگ";
-
-    if (error.name === "NotSupportedError") {
-      alert("فایل پیانو قابل پخش نیست. ممکن است فایل MP3 معتبر نباشد.");
-    } else if (error.name === "NotAllowedError") {
-      alert("مرورگر اجازه پخش را نداده است. دوباره روی دکمه پخش کلیک کنید.");
-    } else {
-      alert("پخش موسیقی انجام نشد. نام خطا: " + error.name);
-    }
+    musicBtn.textContent = "خطا در پخش";
+    alert("موسیقی از منبع اینترنتی بارگذاری نشد. اتصال اینترنت را بررسی کنید و دوباره امتحان کنید.");
   } finally {
     musicBtn.disabled = false;
   }
@@ -393,14 +444,6 @@ music.addEventListener("playing", () => {
 
 music.addEventListener("pause", () => {
   musicBtn.textContent = "▶ پخش موسیقی";
-});
-
-music.addEventListener("ended", () => {
-  musicBtn.textContent = "▶ پخش موسیقی";
-});
-
-music.addEventListener("error", () => {
-  console.error("Audio loading error:", music.error);
 });
 </script>
 
