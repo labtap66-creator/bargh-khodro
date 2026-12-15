@@ -624,3 +624,101 @@ function showPart(part,button) {
 
 </body>
 </html>
+
+<!-- پخش‌کننده موسیقی -->
+<style>
+#musicPlayer {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 99999;
+  background: #151a23;
+  border: 2px solid #e32636;
+  border-radius: 15px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 5px 20px #0009;
+  direction: rtl;
+  color: white;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+#musicPlayer button {
+  background: #e32636;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+#musicPlayer button:hover {
+  background: #b91d2b;
+}
+
+#musicPlayer input {
+  width: 65px;
+  accent-color: #e32636;
+}
+
+#musicPlayer span {
+  font-size: 12px;
+  color: #e4bd65;
+}
+
+@media(max-width:500px) {
+  #musicPlayer {
+    left: 8px;
+    bottom: 8px;
+    padding: 8px;
+  }
+}
+</style>
+
+<div id="musicPlayer">
+  <button id="musicBtn" type="button">▶ پخش موسیقی</button>
+  <span>صدا</span>
+  <input id="musicVolume"
+         type="range"
+         min="0"
+         max="20"
+         value="5">
+</div>
+
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="piano.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+(function () {
+  const music = document.getElementById("backgroundMusic");
+  const button = document.getElementById("musicBtn");
+  const volume = document.getElementById("musicVolume");
+
+  music.volume = 0.05;
+
+  button.addEventListener("click", function () {
+    if (music.paused) {
+      music.play().then(function () {
+        button.textContent = "⏸ توقف موسیقی";
+      }).catch(function () {
+        button.textContent = "خطا در پخش آهنگ";
+      });
+    } else {
+      music.pause();
+      button.textContent = "▶ پخش موسیقی";
+    }
+  });
+
+  volume.addEventListener("input", function () {
+    music.volume = Number(volume.value) / 100;
+  });
+
+  music.addEventListener("ended", function () {
+    button.textContent = "▶ پخش موسیقی";
+  });
+})();
+</script>
